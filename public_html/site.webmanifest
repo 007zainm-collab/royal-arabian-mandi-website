@@ -1,0 +1,21 @@
+{
+  "name": "Royal Arabian Mandi",
+  "short_name": "Royal Mandi",
+  "description": "Authentic Arabian Mandi, Charcoal Kebabs, Hyderabadi Zafrani Dum Biryani & Irani Chai in St Albans, Melbourne.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#faf7f1",
+  "theme_color": "#9a7020",
+  "icons": [
+    {
+      "src": "images/favicon.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
+    {
+      "src": "images/logo-seal.png",
+      "sizes": "384x384",
+      "type": "image/png"
+    }
+  ]
+}

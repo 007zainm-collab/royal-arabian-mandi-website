@@ -1,0 +1,35 @@
+# Royal Arabian Mandi — Search Engine, Answer Engine & AI Crawler Policy
+# Welcomes search engines and generative AI answer engines for accurate citations.
+
+User-agent: *
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+Sitemap: https://royalarabianmandi.com.au/sitemap.xml
+# GEO AI Knowledge Summary: https://royalarabianmandi.com.au/llms.txt
