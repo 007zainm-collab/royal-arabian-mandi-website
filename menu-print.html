@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Download Printable Menu PDF (A3 &amp; A4) | Royal Arabian Mandi</title>
+  <meta name="description" content="Download or print the Royal Arabian Mandi menu in A3 or A4, Portrait or Landscape PDF format. Includes all 51 dishes, Feast Platters, and AUD pricing.">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="print-studio-body">
+
+  <header class="admin-topbar no-print">
+    <div class="admin-topbar-left">
+      <a href="index.html" class="brand-link">
+        <img src="images/logo-seal.png" alt="Royal Arabian Mandi" class="brand-seal" width="44" height="44" style="width:44px;height:44px;">
+        <div class="brand-text">
+          <span class="brand-name" style="font-size:0.95rem;">Royal Arabian Mandi</span>
+          <span class="brand-sub">PDF Menu Studio · A3 &amp; A4</span>
+        </div>
+      </a>
+    </div>
+    <div class="admin-topbar-actions">
+      <a href="menu.html" class="btn btn-outline btn-sm">&larr; Back to Menu</a>
+      <a href="admin.html" class="btn btn-dark btn-sm">Edit Menu (Admin)</a>
+    </div>
+  </header>
+
+  <main class="pdf-studio-wrap">
+    <section class="pdf-controls-card no-print">
+      <div>
+        <span class="eyebrow" style="margin-bottom:0.35rem;">Print &amp; Download</span>
+        <h1 style="font-family:var(--font-display); font-size:clamp(1.45rem,2.6vw,2rem); color:var(--ink-primary);">Printable Menu <span>PDF Studio</span></h1>
+        <p style="font-size:0.88rem; color:var(--ink-secondary); margin-top:0.25rem;">Choose A4 or A3 paper size and Portrait or Landscape layout, then download a crisp PDF or print directly.</p>
+      </div>
+
+      <div class="pdf-control-groups">
+        <div class="pdf-ctrl-group">
+          <label>Paper Size</label>
+          <div class="segmented-group" role="group" aria-label="Paper size">
+            <button type="button" class="seg-btn active" data-size="a4">A4 (210×297 mm)</button>
+            <button type="button" class="seg-btn" data-size="a3">A3 (297×420 mm)</button>
+          </div>
+        </div>
+
+        <div class="pdf-ctrl-group">
+          <label>Orientation</label>
+          <div class="segmented-group" role="group" aria-label="Orientation">
+            <button type="button" class="seg-btn active" data-orientation="portrait">Portrait</button>
+            <button type="button" class="seg-btn" data-orientation="landscape">Landscape</button>
+          </div>
+        </div>
+
+        <div class="pdf-ctrl-group">
+          <label>Display Options</label>
+          <div class="pdf-checks">
+            <label><input type="checkbox" id="optDesc" checked> Descriptions</label>
+            <label><input type="checkbox" id="optImages"> Category Photos</label>
+            <label><input type="checkbox" id="optFeast" checked> Feast Banner</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="pdf-action-bar">
+        <button type="button" id="downloadPdfBtn" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download PDF File
+        </button>
+        <button type="button" id="printSheetBtn" class="btn btn-dark">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          Print / Save Illustrated PDF
+        </button>
+        <span id="pdfStatus" style="font-size:0.82rem; color:var(--ink-muted);"></span>
+      </div>
+    </section>
+
+    <section class="pdf-preview-stage" id="pdfPreviewRoot" aria-label="Menu PDF live preview">
+      <p style="padding:2rem; color:var(--ink-muted);">Loading menu layout…</p>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+  <script src="js/menu-data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/pdf-menu.js"></script>
+  <script>
+    (function () {
+      const state = { size: 'a4', orientation: 'portrait', showDescriptions: true, showImages: false, showFeastHighlight: true };
+      let content = null;
+      const previewRoot = document.getElementById('pdfPreviewRoot');
+      const statusEl = document.getElementById('pdfStatus');
+
+      function updatePreview() {
+        if (!content) return;
+        previewRoot.innerHTML = window.RAMPdfMenu.renderPreviewHtml(content, state);
+        const layout = window.RAMPdfMenu.getLayout(state);
+        statusEl.textContent = `Preview: ${layout.label}`;
+      }
+
+      document.querySelectorAll('[data-size]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.size = btn.dataset.size;
+          document.querySelectorAll('[data-size]').forEach(b => b.classList.toggle('active', b === btn));
+          updatePreview();
+        });
+      });
+
+      document.querySelectorAll('[data-orientation]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.orientation = btn.dataset.orientation;
+          document.querySelectorAll('[data-orientation]').forEach(b => b.classList.toggle('active', b === btn));
+          updatePreview();
+        });
+      });
+
+      document.getElementById('optDesc').addEventListener('change', e => { state.showDescriptions = e.target.checked; updatePreview(); });
+      document.getElementById('optImages').addEventListener('change', e => { state.showImages = e.target.checked; updatePreview(); });
+      document.getElementById('optFeast').addEventListener('change', e => { state.showFeastHighlight = e.target.checked; updatePreview(); });
+
+      document.getElementById('downloadPdfBtn').addEventListener('click', async () => {
+        if (!content) return;
+        const btn = document.getElementById('downloadPdfBtn');
+        btn.disabled = true;
+        statusEl.textContent = 'Generating PDF…';
+        try {
+          const result = await window.RAMPdfMenu.downloadVectorPdf(content, state);
+          statusEl.textContent = result.fallback
+            ? result.message
+            : `Downloaded ${result.filename} (${result.pages} page${result.pages > 1 ? 's' : ''}).`;
+        } catch (err) {
+          statusEl.textContent = 'Error creating PDF — try Print / Save Illustrated PDF.';
+          console.error(err);
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      document.getElementById('printSheetBtn').addEventListener('click', () => {
+        window.RAMPdfMenu.printSheet(state);
+      });
+
+      window.RAMStore.loadContent().then(data => {
+        content = data;
+        updatePreview();
+      });
+    })();
+  </script>
+</body>
+</html>

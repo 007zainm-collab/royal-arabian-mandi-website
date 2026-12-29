@@ -317,95 +317,121 @@
 
   <main id="main-content">
     
-  <!-- Sunlit Split Editorial Hero -->
-  <section class="hero-light" aria-label="Welcome to Royal Arabian Mandi">
-    <div class="container hero-split">
-      <div>
-        <div class="status-badge" aria-live="polite">
-          <span class="status-dot" id="statusDot"></span>
-          <span id="statusText">Open Tue–Sun · 3:00 PM – 1:00 AM · St Albans</span>
+  <!-- Option B: Crisp Split Concierge Hero + Unobstructed Thumbnail Carousel + Quick-Book Bar -->
+  <section class="optB-hero" aria-label="Welcome to Royal Arabian Mandi">
+    <div class="container">
+      <div class="optB-grid">
+        <div>
+          <span class="optB-kicker" aria-live="polite">
+            <span class="status-dot" id="statusDot"></span>
+            <span id="statusText">Open Tue–Sun · 3:00 PM – 1:00 AM · St Albans</span>
+          </span>
+          <h1 class="optB-h1">Slow-Cooked <span>Arabian Mandi</span></h1>
+          <p class="optB-lead">Tandoor-roasted lamb &amp; chicken over saffron basmati, charcoal Al-Faham kebabs, Hyderabadi Zafrani Dum Biryani, and late-night Irani Chai at <strong>57 Main Rd West, St Albans</strong>.</p>
+          <div class="optB-ctas">
+            <a href="menu.html" class="btn btn-primary">Explore Full Menu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+            <a href="contact.html#book" class="btn btn-dark">Reserve a Table</a>
+          </div>
+          <div class="optB-sublinks">
+            <a href="feasts-catering.html">Feast Platters (3–25 Guests)</a>
+            <a href="menu-print.html">PDF Menu (A4 / A3)</a>
+            <a href="tel:0451171918">Call 0451 171 918</a>
+            <span>100% Halal · Walk-ins Welcome</span>
+          </div>
         </div>
 
-        <h1 class="hero-h1">
-          Royal Arabian Mandi
-          <span>Authentic Arabian &amp; Hyderabadi Cuisine in Melbourne</span>
-        </h1>
-
-        <p class="hero-desc">
-          Slow-cooked tandoor Lamb &amp; Chicken Mandi, charcoal-grilled Al-Faham &amp; kebabs, saffron-sealed Hyderabadi Zafrani Dum Biryani, ceremonial sharing platters, and late-night Irani Chai — crafted with heritage at <strong>57 Main Rd West, St Albans</strong>.
-        </p>
-
-        <div class="hero-ctas">
-          <a href="menu.html" class="btn btn-primary">Explore Full Menu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
-          <a href="contact.html#book" class="btn btn-dark">Reserve a Table</a>
-          <a href="feasts-catering.html" class="btn btn-outline">Feast Platters</a>
-        </div>
-
-        <div class="hero-trust-row">
-          <div class="trust-metric">
-            <strong>15+ Years</strong>
-            <span>Culinary Mastery</span>
+        <div class="optB-card" id="optBCarousel" aria-roledescription="carousel" aria-label="Featured dishes and dining hall">
+          <div class="optB-media" id="optBSlides">
+            
+              <div class="optB-slide active" data-title="Royal Lamb Mandi" data-sub="Slow-cooked over fragrant wood embers on saffron basmati rice" data-price="From $24.99" data-href="menu.html#mandi">
+                <img src="images/hero-royal-mandi.jpg" alt="Royal Lamb Mandi">
+              </div>
+            
+              <div class="optB-slide " data-title="Royal Feast Mandi Platters" data-sub="Hammered-brass platters built for 3 to 25 guests" data-price="From $84.99" data-href="feasts-catering.html">
+                <img src="images/dish-feast-platter.jpg" alt="Royal Feast Mandi Platters">
+              </div>
+            
+              <div class="optB-slide " data-title="Royal Al-Faham &amp; Kebabs" data-sub="Lamb loin chops, Reshmi Malai, Tandoori &amp; Hariyali Tikka" data-price="From $15.99" data-href="menu.html#starters">
+                <img src="images/dish-charcoal-kebabs.jpg" alt="Royal Al-Faham &amp; Kebabs">
+              </div>
+            
+              <div class="optB-slide " data-title="Hyderabadi Dum Biryani" data-sub="Served complete with Chicken 65, egg, raita &amp; mirchi ka salan" data-price="From $18.99" data-href="menu.html#biryani">
+                <img src="images/dish-hyderabadi-biryani.jpg" alt="Hyderabadi Dum Biryani">
+              </div>
+            
+              <div class="optB-slide " data-title="Warm Arabian Hospitality" data-sub="Late-night dining, handcrafted mojitos &amp; Irani Chai" data-price="Tue–Sun 3 PM–1 AM" data-href="about.html">
+                <img src="images/ambiance-dining-hall.jpg" alt="Warm Arabian Hospitality">
+              </div>
+            
           </div>
-          <div class="trust-metric">
-            <strong>51 Dishes</strong>
-            <span>Mandi, Grill &amp; Biryani</span>
+          <div class="optB-bar">
+            <div>
+              <strong id="optBTitle">Royal Lamb Mandi</strong>
+              <span id="optBSub">Slow-cooked over fragrant wood embers on saffron basmati rice</span>
+            </div>
+            <div class="optB-bar-right">
+              <span class="optB-price" id="optBPrice">From $24.99</span>
+              <button type="button" class="optB-nav-btn" id="optBPrev" aria-label="Previous dish">&larr;</button>
+              <button type="button" class="optB-nav-btn" id="optBNext" aria-label="Next dish">&rarr;</button>
+            </div>
           </div>
-          <div class="trust-metric">
-            <strong>Until 1 AM</strong>
-            <span>Tue–Sun Late-Night</span>
+          <div class="optB-thumbs" id="optBThumbs" role="tablist" aria-label="Select featured slide">
+            
+              <button type="button" class="optB-thumb active" role="tab" aria-selected="true" aria-label="Show Royal Lamb Mandi">
+                <img src="images/hero-royal-mandi.jpg" alt="Royal Lamb Mandi">
+              </button>
+            
+              <button type="button" class="optB-thumb " role="tab" aria-selected="false" aria-label="Show Royal Feast Mandi Platters">
+                <img src="images/dish-feast-platter.jpg" alt="Royal Feast Mandi Platters">
+              </button>
+            
+              <button type="button" class="optB-thumb " role="tab" aria-selected="false" aria-label="Show Royal Al-Faham &amp; Kebabs">
+                <img src="images/dish-charcoal-kebabs.jpg" alt="Royal Al-Faham &amp; Kebabs">
+              </button>
+            
+              <button type="button" class="optB-thumb " role="tab" aria-selected="false" aria-label="Show Hyderabadi Dum Biryani">
+                <img src="images/dish-hyderabadi-biryani.jpg" alt="Hyderabadi Dum Biryani">
+              </button>
+            
+              <button type="button" class="optB-thumb " role="tab" aria-selected="false" aria-label="Show Warm Arabian Hospitality">
+                <img src="images/ambiance-dining-hall.jpg" alt="Warm Arabian Hospitality">
+              </button>
+            
           </div>
         </div>
       </div>
 
-      <div class="hero-visual" id="heroCarousel" aria-roledescription="carousel" aria-label="Featured dishes and atmosphere at Royal Arabian Mandi">
-        <div class="hero-floating-crest" aria-hidden="true">
-          <img src="images/logo-seal.png" alt="" width="96" height="96">
+      <!-- Inline Quick-Book Concierge Strip -->
+      <form class="quick-book-wrap" action="contact.html#book" method="get" aria-label="Quick table booking">
+        <div class="qb-label">Quick Table<br>Booking</div>
+        <div class="qb-field">
+          <label for="qbGuests">Party Size</label>
+          <select id="qbGuests" name="guests">
+            <option value="2 Guests">2 Guests</option>
+            <option value="3–4 Guests" selected>3–4 Guests</option>
+            <option value="5–6 Guests">5–6 Guests (Royal Sultan)</option>
+            <option value="10–14 Guests">10+ Guests (Feast Platter)</option>
+          </select>
         </div>
-        <div class="hero-arch-card">
-          <div class="hero-slides">
-            <div class="hero-slide active" data-thumb="images/dish-lamb-mandi.jpg" data-title="Signature Royal Lamb Mandi" data-sub="Slow-cooked over fragrant wood · From $24.99">
-              <img src="images/hero-royal-mandi.jpg" alt="Steaming slow-cooked Royal Lamb Mandi platter over saffron basmati rice with roasted almonds and raisins">
-            </div>
-            <div class="hero-slide" data-thumb="images/dish-feast-platter.jpg" data-title="Royal Feast Mandi Platters" data-sub="Ceremonial sharing platters for 3–25 guests · From $84.99">
-              <img src="images/dish-feast-platter.jpg" alt="Ceremonial Royal Arabian Feast Mandi Platter on hammered brass tray">
-            </div>
-            <div class="hero-slide" data-thumb="images/dish-charcoal-kebabs.jpg" data-title="Charcoal Al-Faham &amp; Kebabs" data-sub="Lamb loin chops, tikka &amp; smoky Al-Faham · From $15.99">
-              <img src="images/dish-charcoal-kebabs.jpg" alt="Charcoal-grilled lamb loin chops, Royal Al-Faham chicken, and kebab skewers">
-            </div>
-            <div class="hero-slide" data-thumb="images/dish-hyderabadi-biryani.jpg" data-title="Hyderabadi Zafrani Biryani" data-sub="With Chicken 65, egg, raita &amp; mirchi salan · From $18.99">
-              <img src="images/dish-hyderabadi-biryani.jpg" alt="Steaming copper handi of Hyderabadi Zafrani Dum Biryani">
-            </div>
-            <div class="hero-slide" data-thumb="images/dish-irani-chai.jpg" data-title="Late-Night Dining &amp; Irani Chai" data-sub="Open Tue–Sun until 1:00 AM · Walk-ins welcome">
-              <img src="images/ambiance-dining-hall.jpg" alt="Modern Arabian dining hall with glowing filigree brass lanterns in St Albans">
-            </div>
-          </div>
-
-          <div class="hero-carousel-nav">
-            <button type="button" class="hero-carousel-btn" id="heroPrev" aria-label="Previous featured photograph">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
-            </button>
-            <button type="button" class="hero-carousel-btn" id="heroNext" aria-label="Next featured photograph">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
-            </button>
-          </div>
-
-          <div class="hero-carousel-dots" role="tablist" aria-label="Select hero slide">
-            <button type="button" class="hero-dot active" role="tab" aria-selected="true" aria-label="Slide 1: Royal Lamb Mandi"></button>
-            <button type="button" class="hero-dot" role="tab" aria-selected="false" aria-label="Slide 2: Royal Feast Platters"></button>
-            <button type="button" class="hero-dot" role="tab" aria-selected="false" aria-label="Slide 3: Charcoal Al-Faham and Kebabs"></button>
-            <button type="button" class="hero-dot" role="tab" aria-selected="false" aria-label="Slide 4: Hyderabadi Dum Biryani"></button>
-            <button type="button" class="hero-dot" role="tab" aria-selected="false" aria-label="Slide 5: Late-Night Dining Hall"></button>
-          </div>
+        <div class="qb-field">
+          <label for="qbTime">Preferred Time</label>
+          <select id="qbTime" name="time">
+            <option value="5:00 PM">5:00 PM (Early Dinner)</option>
+            <option value="7:30 PM" selected>7:30 PM (Dinner)</option>
+            <option value="9:00 PM">9:00 PM (Evening)</option>
+            <option value="11:00 PM">11:00 PM (Late Night)</option>
+          </select>
         </div>
-
-        <div class="hero-floating-card" aria-live="polite">
-          <img src="images/dish-lamb-mandi.jpg" alt="" id="heroFloatThumb" class="hero-floating-thumb" width="54" height="54">
-          <div>
-            <strong id="heroFloatTitle">Signature Royal Lamb Mandi</strong>
-            <span id="heroFloatSub">Slow-cooked over fragrant wood · From $24.99</span>
-          </div>
+        <div class="qb-field">
+          <label for="qbExp">Experience</label>
+          <select id="qbExp" name="platter">
+            <option value="">Regular Table Dining</option>
+            <option value="Royal Sultan (4–6 ppl) — $114.99">Royal Sultan Platter ($114.99)</option>
+            <option value="Whole/Half/Quarter Lamb Mandi Pre-Order">Lamb Mandi Pre-Order</option>
+          </select>
         </div>
-      </div>
+        <button type="submit" class="btn btn-primary">Book Table <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+      </form>
     </div>
   </section>
 
@@ -948,7 +974,7 @@
 
       <div class="footer-bottom">
         <span>&copy; 2026 Royal Arabian Mandi. All rights reserved. · St Albans, Melbourne VIC 3021</span>
-        <span><a href="llms.txt">AI Guide (llms.txt)</a> · <a href="sitemap.xml">Sitemap</a> · <a href="faq.html">Dining FAQ</a></span>
+        <span><a href="menu-print.html">PDF Menu</a> · <a href="llms.txt">AI Guide (llms.txt)</a> · <a href="sitemap.xml">Sitemap</a> · <a href="faq.html">Dining FAQ</a> · <a href="admin.html">Staff Admin</a></span>
       </div>
     </div>
   </footer>
@@ -962,6 +988,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="js/menu-data.js"></script>
+  <script src="js/store.js"></script>
   <script src="js/site.js"></script>
 </body>
 </html>
