@@ -928,15 +928,20 @@
             <button type="button" id="menuSearchClear" class="menu-search-clear" aria-label="Clear search">&times;</button>
           </div>
           <span class="menu-filter-count" id="menuFilterCount">Showing 51 of 51 dishes</span>
+          <a href="menu-print.html" class="btn btn-primary btn-sm">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download PDF Menu (A4 / A3)
+          </a>
         </div>
 
-        <div class="menu-cat-pills" role="tablist" aria-label="Menu categories">
+        <div class="menu-cat-pills" id="menuCatPills" role="tablist" aria-label="Menu categories">
           <button type="button" class="cat-pill active" data-filter="all">All Dishes (51)</button>
           <button type="button" class="cat-pill" data-filter="mandi">Mandi (8)</button><button type="button" class="cat-pill" data-filter="starters">Starters (12)</button><button type="button" class="cat-pill" data-filter="biryani">Biryani (2)</button><button type="button" class="cat-pill" data-filter="platters">Platters (9)</button><button type="button" class="cat-pill" data-filter="extras">Drinks &amp; Extras (15)</button><button type="button" class="cat-pill" data-filter="desserts">Desserts (5)</button>
         </div>
       </div>
 
-      
+      <div id="menuSectionsRoot">
+        
   <section class="menu-section-block" id="mandi" data-cat="mandi">
     <div class="menu-cat-banner">
       <div class="menu-cat-banner-body">
@@ -2075,6 +2080,7 @@
     
   </section>
 
+      </div>
 
       <!-- Bottom CTA -->
       <div class="panel-card panel-card--accent" style="text-align:center; margin-top:2rem;">
@@ -2145,7 +2151,7 @@
 
       <div class="footer-bottom">
         <span>&copy; 2026 Royal Arabian Mandi. All rights reserved. · St Albans, Melbourne VIC 3021</span>
-        <span><a href="llms.txt">AI Guide (llms.txt)</a> · <a href="sitemap.xml">Sitemap</a> · <a href="faq.html">Dining FAQ</a></span>
+        <span><a href="menu-print.html">PDF Menu</a> · <a href="llms.txt">AI Guide (llms.txt)</a> · <a href="sitemap.xml">Sitemap</a> · <a href="faq.html">Dining FAQ</a> · <a href="admin.html">Staff Admin</a></span>
       </div>
     </div>
   </footer>
@@ -2159,6 +2165,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="js/menu-data.js"></script>
+  <script src="js/store.js"></script>
   <script src="js/site.js"></script>
 </body>
 </html>
